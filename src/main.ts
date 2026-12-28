@@ -257,7 +257,7 @@ function frame(now: number) {
 }
 requestAnimationFrame(frame);
 
-// Lets scripts/ drive the page frame by frame to test it and film the demo.
+// Add ?debug to the address to drive the page frame by frame from the console.
 if (new URLSearchParams(location.search).has('debug')) {
   Object.assign(window, {
     app: { world, camera, grabber, hands, tracker, renderer, step, draw, stop: () => (stopped = true) },

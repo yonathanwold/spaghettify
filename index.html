@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spaghettify</title>
+<meta name="claude:search" content="Spaghettify is an interactive black hole you play with in the browser. Fling planets with a mouse, a finger or your bare hands on a webcam, watch tides tear them apart, and merge two black holes. A full-screen space simulation with real-time gravitational lensing, a physics sandbox and toy.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Throw planets into a black hole with your bare hands. Real light bending, in your browser.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23000' stroke='%23ffd9a8' stroke-width='3'/%3E%3Cpath d='M1 17q15 5 30-2' stroke='%23fff' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+</head>
+<body class="intro">
+<canvas id="scene" aria-label="A black hole you can throw planets into"></canvas>
+<canvas id="overlay" aria-hidden="true"></canvas>
+
+<main id="intro">
+  <h1 aria-label="Spaghettify"></h1>
+  <p>Throw planets into a black hole. Use your bare hands, or a mouse.</p>
+  <div class="actions">
+    <button id="start-hands" class="primary">Use my hands</button>
+    <button id="start-mouse">Use the mouse</button>
+  </div>
+  <p class="fine">Hand control uses your webcam. The video is processed on your computer and never sent anywhere.</p>
+</main>
+
+<div id="ui" inert>
+  <section id="controls" aria-label="Controls">
+    <label>Mass <input id="mass" type="range" min="0.5" max="2" step="0.01" value="1"></label>
+    <label>Disk glow <input id="glow" type="range" min="0" max="2" step="0.01" value="1"></label>
+    <button id="second">Add a second black hole</button>
+    <button id="slow" aria-pressed="false">Slow motion</button>
+    <button id="paths" aria-pressed="false">Show light paths</button>
+    <button id="sound">Mute sound</button>
+    <button id="hands" aria-pressed="false">Hand control</button>
+    <button id="help">How to play</button>
+    <button id="reset">Start over</button>
+  </section>
+  <button id="toggle-controls" aria-expanded="true" aria-controls="controls">Hide controls</button>
+  <div id="tray" role="group" aria-label="Planets. Drag one out to throw it, or press to put it in orbit."></div>
+  <p id="score" aria-live="polite"></p>
+</div>
+
+<p id="toast" role="status"></p>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <h2 id="guide-title">How to play</h2>
+  <div class="columns">
+    <section>
+      <h3>With your hands</h3>
+      <dl>
+        <dt>Pinch</dt><dd>Grab a planet, or make a new one out of nothing</dd>
+        <dt>Flick and let go</dt><dd>Throw it</dd>
+        <dt>Open palm on the hole</dt><dd>Hold for a moment, then drag it around</dd>
+        <dt>Two open hands</dt><dd>Pull apart for more mass, together for less</dd>
+        <dt>Peace sign</dt><dd>Hold to summon a second black hole</dd>
+        <dt>Fist</dt><dd>Slow down time</dd>
+      </dl>
+    </section>
+    <section>
+      <h3>With a mouse or finger</h3>
+      <dl>
+        <dt>Drag a planet from the tray</dt><dd>Flick it to throw</dd>
+        <dt>Click a planet in the tray</dt><dd>Put it in orbit</dd>
+        <dt>Drag the black hole</dt><dd>Move it</dd>
+        <dt>Drag empty space</dt><dd>Look around</dd>
+        <dt>Scroll or pinch</dt><dd>Zoom</dd>
+        <dt>Keys</dt><dd>1 to 5 planets, B second hole, L light paths, Space slow motion</dd>
+      </dl>
+    </section>
+  </div>
+  <form method="dialog"><button class="primary">Play</button></form>
+</dialog>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

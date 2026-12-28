@@ -212,7 +212,7 @@ export class World {
       flare: 2.2,
       held: false,
     }];
-    for (let i = 0; i < 900; i++) {
+    for (let i = 0; i < 1500; i++) {
       const dir = normalize([Math.random() - 0.5, (Math.random() - 0.5) * 0.5, Math.random() - 0.5]);
       this.debris.emit(addScaled(pos, dir, total * 1.6), scale(dir, 11 + Math.random() * 10), [0.7, 0.85, 1], 0.4, 3, 3);
     }
@@ -263,10 +263,10 @@ export class World {
 
     // Inside the limit the planet comes apart, streaming from both ends.
     if (p.mass === 1) this.onEvent({ type: 'tear', pos: p.pos });
-    const rate = 0.9 * (limit / distance) ** 2;
+    const rate = 1.9 * (limit / distance) ** 2;
     const lost = Math.min(p.mass, rate * dt);
     p.mass -= lost;
-    let count = lost * 1100;
+    let count = lost * 2600;
     if (Math.random() < count % 1) count++;
     for (let i = 0; i < Math.floor(count); i++) {
       const end = Math.random() < 0.62 ? 1 : -1;
@@ -274,7 +274,7 @@ export class World {
       const from = addScaled(p.pos, toHole, reach);
       const heat = Math.random() * 0.5;
       const c = p.kind.debris;
-      this.debris.emit(from, addScaled(p.vel, toHole, end * 1.2), [c[0] + heat, c[1] + heat * 0.6, c[2] + heat * 0.3], p.radius * 0.6, 1.4);
+      this.debris.emit(from, addScaled(p.vel, toHole, end * (0.4 + Math.random() * 2.4)), [c[0] + heat, c[1] + heat * 0.6, c[2] + heat * 0.3], p.radius * 0.45, 0.9);
     }
   }
 
@@ -294,7 +294,7 @@ export class World {
         const pos = lerp(a.pos, b.pos, 0.5);
         const shared = scale(add(a.vel, b.vel), 0.5);
         for (const p of [a, b]) {
-          for (let n = 0; n < 420; n++) this.debris.emit(p.pos, lerp(p.vel, shared, 0.6), p.kind.debris, p.radius * 1.6, 7);
+          for (let n = 0; n < 900; n++) this.debris.emit(p.pos, lerp(p.vel, shared, 0.6), p.kind.debris, p.radius * 1.6, 7);
         }
         this.planets.splice(j, 1);
         this.planets.splice(i, 1);

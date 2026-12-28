@@ -1,7 +1,7 @@
 import { circularSpeed, GM } from './gravity';
 import { cross, normalize, type Vec3 } from './vec';
 
-export const MAX_DEBRIS = 6000;
+export const MAX_DEBRIS = 9000;
 
 interface DebrisHole {
   pos: Vec3;

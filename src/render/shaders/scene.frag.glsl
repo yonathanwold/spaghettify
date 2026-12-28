@@ -175,7 +175,7 @@ vec3 shadePlanet(int i, vec3 n, vec3 pos, vec3 toCamera) {
     vec3 l = uHole[k].xyz - pos;
     float d = length(l);
     l /= d;
-    float power = (2.2 + 2.0 * uHoleDisk[k].w) * uDiskGlow * uHole[k].w * min(60.0 / (d * d), 2.2);
+    float power = (1.4 + 1.4 * uHoleDisk[k].w) * uDiskGlow * uHole[k].w * min(60.0 / (d * d), 2.2);
     lit += vec3(1.0, 0.86, 0.7) * power * smoothstep(-0.25, 1.0, dot(n, l));
     spec += power * pow(max(dot(n, normalize(l + toCamera)), 0.0), 60.0);
   }
@@ -186,7 +186,7 @@ vec3 shadePlanet(int i, vec3 n, vec3 pos, vec3 toCamera) {
   vec3 col = albedo * lit + spec * gloss * vec3(1.0, 0.9, 0.8) * 0.6 + air * rim * (0.25 + 0.4 * lit) + emit;
   // Tides knead the rock until it melts.
   float veins = smoothstep(0.12, 0.0, abs(fbm(sp * 2.1 + 5.0, 4) - 0.47));
-  return col + heat * (vec3(3.2, 0.7, 0.12) * veins + vec3(0.5, 0.08, 0.01));
+  return col + heat * (vec3(1.9, 0.42, 0.07) * veins + vec3(0.28, 0.045, 0.006));
 }
 
 // First hit of the segment a → a + d with planet i, as a fraction of d.

@@ -209,7 +209,7 @@ export class World {
       vel: [0, 0, 0],
       rs: Math.min(total * 0.95, MAX_MASS), // about 5% of the mass leaves as waves
       normal: normalize(add(scale(a.normal, a.rs), scale(b.normal, b.rs))),
-      flare: 2.2,
+      flare: 1.5,
       held: false,
     }];
     for (let i = 0; i < 1500; i++) {
@@ -257,24 +257,24 @@ export class World {
     const limit = tidalRadius(hole.rs, p.kind.tide);
     const toHole = normalize(sub(hole.pos, p.pos));
     p.axis = toHole;
-    const target = clamp((1.7 * limit / distance) ** 3 * 0.35 + 0.65, 1, 3.4);
-    p.stretch += (target - p.stretch) * (1 - Math.exp(-9 * dt));
+    const target = clamp((1.75 * limit / distance) ** 3 * 0.35 + 0.65, 1, 4.5);
+    p.stretch += (target - p.stretch) * (1 - Math.exp(-20 * dt));
     if (distance > limit) return;
 
     // Inside the limit the planet comes apart, streaming from both ends.
     if (p.mass === 1) this.onEvent({ type: 'tear', pos: p.pos });
-    const rate = 1.9 * (limit / distance) ** 2;
+    const rate = 1.5 * (limit / distance) ** 2;
     const lost = Math.min(p.mass, rate * dt);
     p.mass -= lost;
-    let count = lost * 2600;
+    let count = lost * 3200;
     if (Math.random() < count % 1) count++;
     for (let i = 0; i < Math.floor(count); i++) {
       const end = Math.random() < 0.62 ? 1 : -1;
-      const reach = p.radius * p.stretch * (0.5 + Math.random() * 0.5) * end;
+      const reach = p.radius * p.stretch * (0.15 + Math.random() * 0.85) * end;
       const from = addScaled(p.pos, toHole, reach);
       const heat = Math.random() * 0.5;
       const c = p.kind.debris;
-      this.debris.emit(from, addScaled(p.vel, toHole, end * (0.4 + Math.random() * 2.4)), [c[0] + heat, c[1] + heat * 0.6, c[2] + heat * 0.3], p.radius * 0.45, 0.9);
+      this.debris.emit(from, addScaled(p.vel, toHole, end * Math.random() * 4.5), [c[0] + heat, c[1] + heat * 0.6, c[2] + heat * 0.3], p.radius * 0.45, 0.9);
     }
   }
 

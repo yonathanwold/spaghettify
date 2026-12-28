@@ -143,7 +143,7 @@ function showControls(show: boolean) {
   $('toggle-controls').setAttribute('aria-expanded', String(show));
 }
 $('toggle-controls').addEventListener('click', () => showControls($('controls').hidden !== false));
-showControls(innerWidth > 760);
+showControls(innerWidth > 900 && innerHeight > 640);
 
 addEventListener('keydown', (e) => {
   if (!playing || e.repeat || e.ctrlKey || e.metaKey || e.altKey || $<HTMLDialogElement>('guide').open) return;

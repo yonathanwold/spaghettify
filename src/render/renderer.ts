@@ -123,6 +123,7 @@ export class Renderer {
     const c = this.ripple ? camera.toScreen(this.ripple.pos) : { x: 0, y: 0 };
     gl.uniform2f(this.composite.at('uRippleCenter'), c.x * 0.5 + 0.5, c.y * 0.5 + 0.5);
     gl.uniform1f(this.composite.at('uRippleAge'), this.ripple ? this.ripple.age : -1);
+    gl.uniform2f(this.composite.at('uTexel'), 1 / scene.width, 1 / scene.height);
     gl.uniform1f(this.composite.at('uAspect'), camera.aspect);
     gl.uniform1f(this.composite.at('uTime'), performance.now() / 1000);
     this.fill();

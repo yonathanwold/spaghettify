@@ -74,7 +74,7 @@ export class HandTracker {
         { wasmLoaderPath: file('vision_wasm_internal.js'), wasmBinaryPath: file('vision_wasm_internal.wasm') },
         {
           baseOptions: { modelAssetPath: file('hand_landmarker.task'), delegate },
-          runningMode: 'VIDEO', numHands: 2, minHandDetectionConfidence: 0.6, minTrackingConfidence: 0.5,
+          runningMode: 'VIDEO', numHands: 2, minHandDetectionConfidence: 0.5, minTrackingConfidence: 0.5,
         },
       );
     return create('GPU').catch(() => create('CPU'));

@@ -1,5 +1,8 @@
 # Spaghettify
 
+[![Tests](https://github.com/yonathanwold/spaghettify/actions/workflows/deploy.yml/badge.svg)](https://github.com/yonathanwold/spaghettify/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-555)](LICENSE)
+
 **Throw planets into a black hole with your bare hands.**
 
 ![Planets being thrown into a black hole and torn apart, then two black holes merging](docs/demo.webp)

@@ -1,6 +1,6 @@
 # How the code works
 
-A tour in plain English, in the order things happen, followed by questions you're likely to be asked.
+A tour in plain English, in the order things happen, followed by common questions.
 
 ## The big picture
 
@@ -58,7 +58,7 @@ MediaPipe, a library from Google, gives 21 points per hand for each camera frame
 
 One problem worth knowing: your hand is open just after every throw, and an open palm also grabs the black hole. So the palm has to be over the hole, held for a third of a second, and not within 0.9 seconds of a pinch.
 
-## Questions you might get
+## Common questions
 
 **Why not Three.js?** It's built for triangles and straight light. Almost all of this picture comes from one custom shader, so an engine would add size and do little.
 
@@ -68,4 +68,4 @@ One problem worth knowing: your hand is open just after every throw, and an open
 
 **What would you do next?** Run hand tracking in a Web Worker so it can't delay a frame, and add spin (the Kerr metric), which would flatten one side of the shadow.
 
-**Did you use AI?** Yes, it was built with Claude. Be ready to say what you asked for, what you changed, and what you learned. Changing something yourself is the best preparation. Good first edits: add a sixth planet in `src/sim/planets.ts` and `shadePlanet()` in the scene shader, or a new gesture in `classifyPose()`.
+**Where should I start if I want to change something?** Add a sixth planet in `src/sim/planets.ts` and `shadePlanet()` in the scene shader, or a new gesture in `classifyPose()`.

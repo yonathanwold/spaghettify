@@ -63,4 +63,4 @@ Every push to `main` is tested and deployed to GitHub Pages.
 
 ## Credits
 
-Built by [Yonathan](https://github.com/yonathanwold) with Claude, Anthropic's AI model. Hand tracking by [MediaPipe](https://ai.google.dev/edge/mediapipe) (Apache 2.0). Typefaces: Anybody and Instrument Sans (Open Font License).
+Built by [Yonathan Woldemedhin](https://yonathanwold.com). Hand tracking by [MediaPipe](https://ai.google.dev/edge/mediapipe) (Apache 2.0). Typefaces: Anybody and Instrument Sans (Open Font License).

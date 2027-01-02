@@ -49,6 +49,10 @@ button.primary:hover { background: #fff; }
 #intro .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
 #intro .actions button { min-height: 52px; padding: 0 28px; border-radius: 26px; font-size: 17px; }
 #intro .fine { font-size: 14px; color: var(--quiet); margin: 0; }
+#intro .author { margin-top: 10px; }
+#intro .author a { color: inherit; pointer-events: auto; }
+#intro .author a:hover { color: #fff; }
+body:not(.intro) #intro .author a { pointer-events: none; }
 body:not(.intro) #intro { visibility: hidden; transition: visibility 0s 1.2s; }
 body:not(.intro) #intro > :not(h1) { opacity: 0; transition: opacity 0.3s; }
 body:not(.intro) #intro { background: none; }
